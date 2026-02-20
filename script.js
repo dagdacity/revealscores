@@ -1,66 +1,57 @@
-document.getElementById("code-one").textContent = "125 : 127";
-document.getElementById("code-two").textContent = "127";
+function generateRandomString(length) {
+    const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let code = "";
+    for (let i = 0; i < length; i++) {
+        code += characters.charAt(
+        Math.floor(Math.random() * characters.length)
+      );
+    }
+    return code;
+  }
 
-const canvasOne = document.getElementById("scratch-pad-one");
-const canvasTwo = document.getElementById("scratch-pad-two");
-canvasOne.width = cardOne.offsetWidth;
-canvasOne.height = cardOne.offsetHeight;
+  document.getElementById("code").textContent = generateRandomString(12);
 
-canvasTwo.width = cardTwo.offsetWidth;
-canvasTwo.height = cardTwo.offsetHeight;
+  const canvas = document.getElementById("scratch-pad");
+canvas.width = card.offsetWidth;
+canvas.height = card.offsetHeight;
 
-const ctxOne = canvasOne.getContext("2d");
-const ctxTwo = canvasOne.getContext("2d");
+const ctx = canvas.getContext("2d");
 
+ const gradient = ctx.createLinearGradient(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
 
-ctxOne.fillStyle = "#7b7a7a";
-ctxTwo.fillStyle = "#7b7a7a";
-ctxOne.fillRect(0, 0, canvasOne.width, canvasOne.height);
-ctxTwo.fillRect(0, 0, canvasTwo.width, canvasTwo.height);
+gradient.addColorStop(0, "#DFBD69");
+gradient.addColorStop(1, "#926F34");
+ctx.fillStyle = gradient;
+
+ctx.fillRect(0, 0, canvas.width, canvas.height);
 
 let isDrawing = false;
 
-canvasOne.addEventListener("mousemove", (e) => {
+canvas.addEventListener("mousemove", (e) => {
 isDrawing = true;
 scratch(e);
 });
-canvasOne.addEventListener("touchstart", (e) => {
+canvas.addEventListener("touchstart", (e) => {
 isDrawing = true;
 scratch(e.touches[0]);
 });
-canvasOne.addEventListener("touchmove", (e) => {
-    if (isDrawing) {
-      scratch(e.touches[0]);
-    }
-});
-
-canvasTwo.addEventListener("mousemove", (e) => {
-isDrawing = true;
-scratch(e);
-});
-canvasTwo.addEventListener("touchstart", (e) => {
-isDrawing = true;
-scratch(e.touches[0]);
-});
-canvasTwo.addEventListener("touchmove", (e) => {
-    if (isDrawing) {
+canvas.addEventListener("touchmove", (e) => {
+      if (isDrawing) {
       scratch(e.touches[0]);
     }
 });
 
 function scratch(e) {
-    const rectOne = canvasOne.getBoundingClientRect();
-    const xOne = e.clientX - rectOne.left;
-    const yOne = e.clientY - rectOne.top;
-    const rectTwo = canvasTwo.getBoundingClientRect();
-    const xTwo = e.clientX - rectTwo.left;
-    const yTwo = e.clientY - rectTwo.top;
-    ctxOne.globalCompositeOperation = "destination-out";
-    ctxTwo.globalCompositeOperation = "destination-out";
-    ctxOne.beginPath();
-    ctxTwo.beginPath();
-    ctxOne.arc(xOne, yOne, 20, 0, Math.PI * 2, false);
-    ctxOne.fill();
-    ctxTwo.arc(xTwo, yTwo, 20, 0, Math.PI * 2, false);
-    ctxTwo.fill();
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(x, y, 20, 0, Math.PI * 2, false);
+    ctx.fill();
   }

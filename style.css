@@ -4,25 +4,12 @@ body {
     background-color: #f3f1f5;
 }
 
- #cardOne {
+  #card {
     width: 400px;
     height: 90px;
   }
 
-  #code-one {
-    font-size: 50px;
-    padding: 20px;
-    background-color: white;
-    line-height: 40px;
-    font-weight: 800;
-  }
-
-   #cardTwo {
-    width: 400px;
-    height: 90px;
-  }
-
-  #code-two {
+  #code {
     font-size: 50px;
     padding: 20px;
     background-color: white;
