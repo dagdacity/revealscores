@@ -1,0 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap");
+body {
+    font-family: "DM Mono", monospace;
+    background-color: #f3f1f5;
+}
+
+ #cardOne {
+    width: 400px;
+    height: 90px;
+  }
+
+  #code-one {
+    font-size: 50px;
+    padding: 20px;
+    background-color: white;
+    line-height: 40px;
+    font-weight: 800;
+  }
+
+   #cardTwo {
+    width: 400px;
+    height: 90px;
+  }
+
+  #code-two {
+    font-size: 50px;
+    padding: 20px;
+    background-color: white;
+    line-height: 40px;
+    font-weight: 800;
+  }
